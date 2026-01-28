@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summarize AI</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="background-orb orb-1"></div>
+    <div class="background-orb orb-2"></div>
+
+    <div class="app-container">
+        <header>
+            <div class="logo-area">
+                <span class="logo-emoji">🔥</span>
+                <h1>TL;DR <span class="accent-text">Igniter</span></h1>
+            </div>
+            <p class="tagline">Burn through your reading list in seconds.</p>
+        </header>
+
+        <main>
+            <div class="settings-card">
+                <div class="setting-item">
+                    <label>Summary Length</label>
+                    <div class="slider-container">
+                        <span>Short</span>
+                        <input type="range" id="summaryLength" min="1" max="3" step="1" value="2">
+                        <span>Long</span>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <label>Format</label>
+                    <div class="select-wrapper">
+                        <select id="summaryFormat">
+                            <option value="paragraph">Paragraph Mode</option>
+                            <option value="bullets">Bullet Points</option>
+                            <option value="tweet">Tweet Thread</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="editor-grid">
+                
+                <div class="glass-panel input-section">
+                    <div class="panel-top">
+                        <span class="panel-label">Input Text</span>
+                        <button id="clearBtn" class="sm-btn">Clear</button>
+                    </div>
+                    <textarea id="inputText" placeholder="Paste your text here..." spellcheck="false"></textarea>
+                    <div class="panel-bottom">
+                        <span id="charCount">0 chars</span>
+                    </div>
+                </div>
+
+                <div class="action-section">
+                    <button id="generateBtn" onclick="generate()">
+                        <span class="btn-text">Summarize</span>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="glass-panel output-section">
+                    <div class="panel-top">
+                        <span class="panel-label">AI Summary</span>
+                        <button id="copyBtn" class="icon-btn" title="Copy">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div id="outputText" class="result-box">
+                        <span class="placeholder">Result will manifest here...</span>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="./app.js"></script>
+</body>
+</html>
